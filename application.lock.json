@@ -1,12 +1,12 @@
 {
-  "id" : "app-notification-1.1.0-SNAPSHOT.100200000007923",
+  "id" : "app-notification-1.1.0-SNAPSHOT.100200000007933",
   "name" : "app-notification",
-  "version" : "1.1.0-SNAPSHOT.100200000007923",
+  "version" : "1.1.0-SNAPSHOT.100200000007933",
   "description" : "Notification Application",
   "modules" : [ {
-    "id" : "mod-template-engine-1.24.0-SNAPSHOT.2081",
-    "name" : "mod-template-engine",
-    "version" : "1.24.0-SNAPSHOT.2081"
+    "id" : "mod-event-config-2.11.0-SNAPSHOT.2046",
+    "name" : "mod-event-config",
+    "version" : "2.11.0-SNAPSHOT.2046"
   }, {
     "id" : "mod-batch-print-1.4.2-SNAPSHOT.2039",
     "name" : "mod-batch-print",
@@ -16,10 +16,6 @@
     "name" : "mod-email",
     "version" : "1.21.0-SNAPSHOT.2061"
   }, {
-    "id" : "mod-event-config-2.11.0-SNAPSHOT.2027",
-    "name" : "mod-event-config",
-    "version" : "2.11.0-SNAPSHOT.2027"
-  }, {
     "id" : "mod-notify-3.6.0-SNAPSHOT.2039",
     "name" : "mod-notify",
     "version" : "3.6.0-SNAPSHOT.2039"
@@ -27,6 +23,10 @@
     "id" : "mod-sender-1.16.0-SNAPSHOT.2031",
     "name" : "mod-sender",
     "version" : "1.16.0-SNAPSHOT.2031"
+  }, {
+    "id" : "mod-template-engine-1.24.0-SNAPSHOT.2081",
+    "name" : "mod-template-engine",
+    "version" : "1.24.0-SNAPSHOT.2081"
   } ],
   "uiModules" : [ ],
   "dependencies" : [ {
@@ -400,7 +400,7 @@
       }
     }
   }, {
-    "id" : "mod-event-config-2.11.0-SNAPSHOT.2027",
+    "id" : "mod-event-config-2.11.0-SNAPSHOT.2046",
     "name" : "mod-event-config",
     "requires" : [ ],
     "provides" : [ {
@@ -467,7 +467,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-event-config:2.11.0-SNAPSHOT.2027",
+      "dockerImage" : "folioci/mod-event-config:2.11.0-SNAPSHOT.2046",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
