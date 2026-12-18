@@ -1,20 +1,16 @@
 {
-  "id" : "app-notification-1.1.0-SNAPSHOT.100200000007937",
+  "id" : "app-notification-1.1.0-SNAPSHOT.100200000007938",
   "name" : "app-notification",
-  "version" : "1.1.0-SNAPSHOT.100200000007937",
+  "version" : "1.1.0-SNAPSHOT.100200000007938",
   "description" : "Notification Application",
   "modules" : [ {
-    "id" : "mod-sender-1.16.0-SNAPSHOT.2034",
-    "name" : "mod-sender",
-    "version" : "1.16.0-SNAPSHOT.2034"
+    "id" : "mod-email-1.21.0-SNAPSHOT.2077",
+    "name" : "mod-email",
+    "version" : "1.21.0-SNAPSHOT.2077"
   }, {
     "id" : "mod-batch-print-1.4.2-SNAPSHOT.2039",
     "name" : "mod-batch-print",
     "version" : "1.4.2-SNAPSHOT.2039"
-  }, {
-    "id" : "mod-email-1.21.0-SNAPSHOT.2061",
-    "name" : "mod-email",
-    "version" : "1.21.0-SNAPSHOT.2061"
   }, {
     "id" : "mod-event-config-2.11.0-SNAPSHOT.2046",
     "name" : "mod-event-config",
@@ -23,6 +19,10 @@
     "id" : "mod-notify-3.6.0-SNAPSHOT.2050",
     "name" : "mod-notify",
     "version" : "3.6.0-SNAPSHOT.2050"
+  }, {
+    "id" : "mod-sender-1.16.0-SNAPSHOT.2034",
+    "name" : "mod-sender",
+    "version" : "1.16.0-SNAPSHOT.2034"
   }, {
     "id" : "mod-template-engine-1.24.0-SNAPSHOT.2081",
     "name" : "mod-template-engine",
@@ -184,7 +184,7 @@
       }
     }
   }, {
-    "id" : "mod-email-1.21.0-SNAPSHOT.2061",
+    "id" : "mod-email-1.21.0-SNAPSHOT.2077",
     "name" : "email",
     "requires" : [ {
       "id" : "configuration",
@@ -209,7 +209,8 @@
       "handlers" : [ {
         "methods" : [ "DELETE" ],
         "pathPattern" : "/delayedTask/expiredMessages",
-        "permissionsRequired" : [ "email.message.delete" ]
+        "permissionsRequired" : [ "email.message.delete" ],
+        "modulePermissions" : [ "configuration.entries.collection.get", "configuration.entries.item.delete" ]
       } ]
     }, {
       "id" : "smtpConfiguration",
@@ -254,7 +255,8 @@
         "methods" : [ "DELETE" ],
         "pathPattern" : "/delayedTask/expiredMessages",
         "unit" : "minute",
-        "delay" : "30"
+        "delay" : "30",
+        "modulePermissions" : [ "configuration.entries.collection.get", "configuration.entries.item.delete" ]
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/delayedTask/retryFailedEmails",
@@ -358,7 +360,7 @@
       "subPermissions" : [ "email.settings.collection.get", "email.settings.item.get", "email.settings.item.post", "email.settings.item.put", "email.settings.item.delete" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-email:1.21.0-SNAPSHOT.2061",
+      "dockerImage" : "folioci/mod-email:1.21.0-SNAPSHOT.2077",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
